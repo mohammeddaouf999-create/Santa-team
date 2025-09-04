@@ -1,0 +1,350 @@
+<link rel="stylesheet" href="style.css">
+
+
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة شخصية محسنة</title>
+    <!-- تضمين مكتبة Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0d0d1a; /* لون خلفية داكن جداً */
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            direction: rtl; /* اتجاه الكتابة من اليمين إلى اليسار */
+            cursor: none; /* إخفاء مؤشر الفأرة الأصلي */
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .main-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 40px;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        /* تنسيق جديد للقسم العلوي */
+        .header-content {
+            display: flex;
+            flex-direction: row-reverse; /* الصورة على اليمين والروابط على اليسار */
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #8a2be2; /* لون بنفسجي جذاب */
+            box-shadow: 0 0 25px rgba(138, 43, 226, 0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.1);
+        }
+
+        /* تعديل الروابط لتكون أفقية */
+        .links-container {
+            display: flex;
+            flex-direction: row; /* جعل الروابط أفقية */
+            gap: 30px; /* زيادة التباعد بين الروابط */
+            text-align: left;
+            align-items: flex-end; /* محاذاة النص إلى اليسار */
+            padding-top: 0;
+        }
+
+        .link-item {
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #ffffff;
+            transition: text-shadow 0.3s ease, transform 0.3s ease;
+            position: relative;
+            pointer-events: auto;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .link-item:hover {
+            transform: scale(1.1);
+            color: #d8bfd8;
+            text-shadow: 0 0 10px #ff007b, 0 0 20px #ff007b, 0 0 30px #ffffff;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap; /* لجعل الروابط تتجاوب على الشاشات الصغيرة */
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            border-top: 2px solid #2c2c54;
+            padding-top: 20px;
+            width: 100%;
+        }
+        
+        .social-link {
+            font-size: 2.5rem;
+            color: #ffffff;
+            text-decoration: none;
+            transition: transform 0.3s ease, text-shadow 0.3s ease, color 0.3s ease;
+            pointer-events: auto;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+        
+        /* تأثيرات التحويم لكل أيقونة من أيقونات التواصل الاجتماعي */
+        .youtube:hover {
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #ff0000;
+        }
+
+        .tiktok:hover {
+            color: #000000;
+            text-shadow: 0 0 10px #69c9d0, 0 0 20px #69c9d0, 0 0 30px #69c9d0;
+        }
+        
+        .twitter:hover {
+            color: #1da1f2;
+            text-shadow: 0 0 10px #1da1f2, 0 0 20px #1da1f2, 0 0 30px #1da1f2;
+        }
+
+        .discord:hover {
+            color: #8100ad;
+            text-shadow: 0 0 10px #7289da, 0 0 20px #7289da, 0 0 30px #7289da;
+        }
+
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #1a1a38;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .info-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid #5d43e5;
+        }
+
+        .info-text {
+            text-align: right;
+            flex-grow: 1;
+        }
+        
+        .info-text h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+            color: #ff99cc;
+        }
+        
+        .info-text p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* تنسيق القسم الجديد القابل للطي */
+        .collapsible-container {
+            width: 90%;
+            max-width: 600px;
+            margin-top: 40px;
+            border-radius: 10px;
+            background-color: #1a1a38;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .collapsible-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .collapsible-btn {
+            background-color: #5d43e5;
+            color: white;
+            padding: 18px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            text-align: right;
+            transition: background-color 0.3s ease;
+        }
+
+        .collapsible-btn:hover {
+            background-color: #8a2be2;
+        }
+
+        .collapsible-content {
+            padding: 0 18px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+
+        .collapsible-content.show {
+            max-height: 500px; /* يمكن تغيير القيمة حسب حجم المحتوى */
+            padding: 18px;
+        }
+
+        /* تنسيق شخصية سانتا */
+        #santa {
+            position: absolute;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: transform 0.05s ease;
+            z-index: 9999;
+            font-size: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شخصية سانتا المتحركة -->
+    <div id="santa">🎅</div>
+
+    <div class="main-container">
+        <!-- قسم الصورة والروابط الرئيسية -->
+        <div class="header-content">
+            <div class="profile-section">
+                <img src="santa.jpg" alt="صورة سانتا" class="profile-image">
+            </div>
+            <div class="links-container">
+                <!-- الروابط العلوية الآن مرتبطة بأقسام في الصفحة -->
+                <a href="#my-story" class="link-item">Exemple💜</a>
+                <a href="#benefit-section" class="link-item">Me🤩</a>
+                <a href="#contact-section" class="link-item">My contact📞</a>
+            </div>
+        </div>
+        
+ 
+
+        <!-- القسم الجديد الذي طلبته -->
+        <div class="collapsible-container">
+            <button class="collapsible-btn">كيف ستربح معي🤑🤔</button>
+            <div class="collapsible-content">
+                <p>🎮🚀 هل عمرك تخيلت إنك تلعب ألعاب مجانية وتربح فلوس حقيقية؟
+اليوم مع Web3 و P2E، صار هذا الشيء حقيقة! كل مهمة، كل تحدي، كل ساعة لعب… تتحول لمكافآت رقمية تدخل محفظتك.
+
+🔥 ومع Airdrops، ممكن تلاقي نفسك استلمت عملة ببلاش واليوم قيمتها بسيطة، لكن بعد فترة قصيرة قيمتها تضاعف أضعاف! تخيل تكسب وأنت ما دفعت شيء.
+
+أنا هنا عشان أفتحلك هذا العالم:
+
+أفضل ألعاب مجانية للربح ✅
+
+أسرار الحصول على Airdrops ✅
+
+استراتيجيات تربحك من P2E ✅
+
+
+إذا تبغى متعة + أرباح + فرص حقيقية… فتابعني من الآن.
+المستقبل بدأ، والمكاسب في انتظارك! 💰✨</p>
+                
+            </div>
+        </div>
+
+        <!-- قسم معلومات إضافية -->
+        <div class="info-section">
+            <div class="info-item" id="offer-section">
+                <img src="Howwwwwwwwwwwwhhhhhhhhh.jpg" alt="صورة توضيحية" class="info-image">
+                <div class="info-text">
+                    <h3>ماذا سأقدم لك؟</h3>
+                    <p>هنا أصف لك الأرباح والفوائد التي ستحصل عليها من محتواي.</p>
+                </div>
+            </div>
+            <div class="info-item" id="benefit-section">
+                <img src="me.jpg" alt="صورة توضيحية" class="info-image">
+                <div class="info-text">
+                    <h3>ما ستستفيد مني</h3>
+                    <p>هذا المكان مخصص لشرح القيمة المضافة التي أقدمها لمتابعي.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم روابط التواصل الاجتماعي -->
+        <div class="social-links" id="contact-section">
+            <a href="https://t.co/IfEhm8iJAK" target="_blank" class="social-link youtube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://www.tiktok.com/@santafxx?_t=ZS-8zS8Am780M4&_r=1" target="_blank" class="social-link tiktok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://x.com/_Santa_X" target="_blank" class="social-link twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="https://discord.gg/hyAdjCZV" target="_blank" class="social-link discord">
+                <i class="fab fa-discord"></i>
+            </a>
+        </div>
+    </div>
+
+<script>
+    const santa = document.getElementById('santa');
+
+    document.addEventListener('mousemove', (e) => {
+        santa.style.left = e.pageX + 'px';
+        santa.style.top = e.pageY + 'px';
+    });
+
+    // كود JavaScript لإدارة القسم الجديد القابل للطي
+    const collapsibleBtn = document.querySelector('.collapsible-btn');
+    const collapsibleContent = document.querySelector('.collapsible-content');
+
+    collapsibleBtn.addEventListener('click', () => {
+        collapsibleContent.classList.toggle('show');
+    });
+</script>
+
+</body>
+</html>
